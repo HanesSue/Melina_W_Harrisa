@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.venv.nosync/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# 可由母样重建：uv run inkwash build --out library
+library/墨线图集/
+library/色块图集/
+
+# 绘画成品与过程，体积大，不属于代码
+artwork/

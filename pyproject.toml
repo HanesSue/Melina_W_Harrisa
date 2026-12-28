@@ -1,0 +1,54 @@
+[project]
+name = "inkwash"
+version = "0.1.0"
+description = "从实例库取笔画和色块，只靠平移拼出钢笔速写加透明水彩的画面"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2",
+    "opencv-python-headless>=4.10",
+    "pillow>=11",
+    "scikit-image>=0.24",
+    "scipy>=1.14",
+]
+
+[project.scripts]
+inkwash = "inkwash.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+# .venv.nosync 不在 ruff 的默认排除名单里；artwork 是历史脚本，保持原样
+extend-exclude = [".venv.nosync", "artwork"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",  # pycodestyle、pyflakes
+    "I",            # import 排序
+    "UP",           # 用新版 Python 的写法
+    "B", "PIE", "RUF",  # 常见错误与多余写法
+    "C4", "SIM",    # 简化
+    "PTH",          # 用 pathlib 处理路径
+    "NPY",          # numpy 旧接口
+]
+ignore = [
+    "E501",    # 行宽由 ruff format 负责；中文按两格计，不再单独报错
+    "E741",    # 公式里的 l 等单字母变量
+    "B023",    # 循环内的小函数都是当场调用
+    "SIM300",  # 会把大写的数组名误当常量，反转比较式
+    "RUF001", "RUF002", "RUF003",  # 中文全角标点
+    "RUF046",  # 传给 C 的参数需要显式 int()
+    "RUF059",  # 解包时保留 H、W 等名字更好读
+]
+
+[tool.ruff.format]
+docstring-code-format = true
